@@ -1,6 +1,6 @@
 % agent-rewind: final project report (Option 5).
 % Format: 10pt on 12pt leading, two columns, Times-like, 7 x 9 in text block, numbered pages.
-% Build: `tectonic main.tex` (or `latexmk -pdf main.tex`) from this folder.
+% Build: `tectonic phase2.tex` (or `latexmk -pdf phase2.tex`) from this folder.
 % Numbers of the v3 run come from generated/v3.tex (written by scripts/analyze_v3.py); figures from
 % scripts/make_report_figures.py (figures/fig_*.pdf, with a .json of every plotted value beside each).
 \documentclass[10pt,twocolumn,letterpaper]{article}
@@ -19,6 +19,8 @@
 \usepackage{enumitem}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Provenance All the Way Down: Selective Recovery for Multi-Agent LLM Workflows},
+  pdfauthor={Yitang Gao, Qinlin Chen, Xueru Song, Kai Zhang}}
 
 \input{generated/v3.tex}
 
@@ -36,7 +38,7 @@
 \definecolor{soft}{HTML}{E8F1F8}
 
 \title{\Large\bfseries Provenance All the Way Down: Selective Recovery\\for Multi-Agent LLM Workflows}
-\author{Yitang Gao \quad Qinlin Chen \quad Xueru Song \quad Kai Zhang\\ \normalsize UC San Diego, CSE 291A (Fall 2026) \quad Code and data: \url{https://github.com/Yitang233/agent-rewind}}
+\author{Yitang Gao \quad Qinlin Chen \quad Xueru Song \quad Kai Zhang\\ \normalsize University of California, San Diego}
 \date{}
 
 \begin{document}
