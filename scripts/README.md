@@ -12,7 +12,7 @@ shared; see the setup block of [`results/README.md`](../results/README.md) to co
 | `analyze_v2.py` | `runs/v2/cells.jsonl`, `runs/v2/E2v2`, `runs/v2/D3`, `runs/phase1` | `runs/v2/figures/` (T1-T3, F1-F8, `analysis_v2.json`) |
 | `analyze_v3.py [runs/v3]` | `runs/v3/cells.jsonl`, `runs/v2`, `runs/v2_fix` | `runs/v3/figures/` (T1v3, T4-T7, F9, `analysis_v3.json`) and `report/generated/v3.tex` |
 | `make_report_figures.py` | `results/v2/figures`, `results/v3/figures`, `results/v2/cells.jsonl` | `report/figures/fig_*.pdf` and `.json` |
-| `phase1_tables.py [--dir results]` | `results/phase1`, `results/phase1_baselines` | the numbers of Tables 1-3 of `report/phase1.tex` on stdout |
+| `phase1_tables.py [--dir results]` | `results/phase1/grid`, `results/phase1/baselines` | the numbers of Tables 1-3 of `report/phase1.tex` on stdout |
 | `_common.py` | - | helpers shared by `analyze.py`, `analyze_v2.py` (`ROOT`, `rec_llm`); not run directly |
 
 These file names are cited by the report, the README and `results/`; they do not change.
@@ -26,4 +26,4 @@ These file names are cited by the report, the README and `results/`; they do not
 | `dev/replay_tune.py` | tuning of replay settings (record, replay, profile, tune, heldout, guard) | `runs/v2/D3/` |
 | `dev/bench_llm.py` | micro-benchmark of llama-cpp-python (prefill, decode, KV crop) | optional JSON file |
 
-The grid runner itself is a package, `python -m agent_rewind.bench` (see [`bench/configs/README.md`](../bench/configs/README.md)).
+The grid runner itself is a package, `python -m agent_rewind.bench` (see [`configs/README.md`](../configs/README.md)).

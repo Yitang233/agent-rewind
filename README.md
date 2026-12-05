@@ -6,7 +6,7 @@
 
 University of California, San Diego · CSE 291A, Fall 2026
 
-[![Report](https://img.shields.io/badge/Report-PDF-b31b1b.svg)](report/main.pdf)
+[![Phase 2 final report](https://img.shields.io/badge/Phase%202%20final%20report-PDF-b31b1b.svg)](report/phase2.pdf)
 [![Phase 1](https://img.shields.io/badge/Phase%201-PDF-b31b1b.svg)](report/phase1.pdf)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.13-3776ab.svg)](environment.yml)
@@ -45,7 +45,7 @@ University of California, San Diego · CSE 291A, Fall 2026
 
 Four workloads, one local 7B model (Qwen2.5-7B-Instruct, Q4_K_M, greedy decoding) on one
 laptop: 574 live and 900 scripted cells in the pre-registered main grid, plus 113 cells in a
-pre-registered follow-up. Every number below is in [`report/main.pdf`](report/main.pdf) and in the
+pre-registered follow-up. Every number below is in [`report/phase2.pdf`](report/phase2.pdf) and in the
 linked file.
 
 | | Finding | Number | Evidence |
@@ -338,7 +338,7 @@ Option 5 requirement and metric to the file that holds it. `python scripts/phase
 recomputes the three Phase 1 tables.
 
 **From scratch (hours, needs the model).** Each experiment is a grid of *cells* defined in
-[`bench/configs/`](bench/configs/README.md). Cells are appended to `runs/<config>/cells.jsonl`,
+[`configs/`](configs/README.md). Cells are appended to `runs/<config>/cells.jsonl`,
 and finished cells are skipped when a run resumes. Add `--dry-run` to any grid command to run every
 cell with the scripted model into `runs/<name>_dry/`, a quick check that a config is valid.
 
@@ -349,17 +349,17 @@ cell with the scripted model into `runs/<name>_dry/`, a quick check that a confi
 
 | Step | Command | Produces | Time (M5 Pro) |
 |---|---|---|---|
-| Phase 1 grid | `python -m agent_rewind.bench --config bench/configs/phase1.json` | 1,563 cells | ≈ 0.5 h |
-| Phase 1 baselines | `python -m agent_rewind.bench --config bench/configs/phase1_baselines.json` | 112 cells | minutes |
-| Phase 1 pilot of the final grid (7B) | `caffeinate -i python -m agent_rewind.bench --config bench/configs/full.json --resume --max-hours 8` | 540 cells | ≈ 2.8 h |
-| Phase 2 main grid (7B) | `caffeinate -i python -m agent_rewind.bench --config bench/configs/v2.json --resume` | 574 cells (see `results/v2/preregistration.json`) | not timed |
-| Phase 2 scripted cone sweep | `python -m agent_rewind.bench --config bench/configs/e2v2.json` | 900 cells | minutes |
-| Code-repair rerun after the harness fixes | `python -m agent_rewind.bench --config bench/configs/v2_fix.json --out runs/v2_fix` | 50 cells | not timed |
-| Follow-up run (always-verify, timeout faults, two post-hoc fixes) | `caffeinate -i python -m agent_rewind.bench --config bench/configs/v3.json --resume --max-hours 2.5` | 113 cells | ≈ 1.4 h |
+| Phase 1 grid | `python -m agent_rewind.bench --config configs/phase1.json` | 1,563 cells | ≈ 0.5 h |
+| Phase 1 baselines | `python -m agent_rewind.bench --config configs/phase1_baselines.json` | 112 cells | minutes |
+| Phase 1 pilot of the final grid (7B) | `caffeinate -i python -m agent_rewind.bench --config configs/full.json --resume --max-hours 8` | 540 cells | ≈ 2.8 h |
+| Phase 2 main grid (7B) | `caffeinate -i python -m agent_rewind.bench --config configs/v2.json --resume` | 574 cells (see `results/v2/preregistration.json`) | not timed |
+| Phase 2 scripted cone sweep | `python -m agent_rewind.bench --config configs/e2v2.json` | 900 cells | minutes |
+| Code-repair rerun after the harness fixes | `python -m agent_rewind.bench --config configs/v2_fix.json --out runs/v2_fix` | 50 cells | not timed |
+| Follow-up run (always-verify, timeout faults, two post-hoc fixes) | `caffeinate -i python -m agent_rewind.bench --config configs/v3.json --resume --max-hours 2.5` | 113 cells | ≈ 1.4 h |
 | Follow-up checks and tables | `for e in E8v3 E8v3f E8v3r E8v3g; do python scripts/check_cells.py runs/v3/cells.jsonl --exp $e --ref runs/v2/cells.jsonl --ref runs/v2_fix/cells.jsonl; done; python scripts/analyze_v3.py runs/v3` | `runs/v3/figures/` (copy in [`results/v3/figures/`](results/v3/figures)) and `report/generated/v3.tex` | seconds |
 | Phase 2 figures and tables | `python scripts/analyze_v2.py` | `runs/v2/figures/` (copy in [`results/v2/figures/`](results/v2/figures)) | seconds |
 | Phase 1 figures and tables | `python scripts/analyze.py` | `runs/figures/` | seconds |
-| Final report figures, then report | `python scripts/make_report_figures.py && cd report && tectonic main.tex` | `report/main.pdf` | seconds |
+| Final report figures, then report | `python scripts/make_report_figures.py && cd report && tectonic phase2.tex` | `report/phase2.pdf` | seconds |
 | Phase 1 report | `cd report && tectonic phase1.tex` | `report/phase1.pdf` | seconds |
 
 | Experiment | Config tag | Workloads | Varies | In the report |
@@ -387,7 +387,7 @@ reported wall time is steady state (model load excluded). Model hashes are pinne
 
 ## Where the traces are
 
-The traces are the per-cell records in `results/*/cells.jsonl` (one JSON object per line). The
+The traces are the per-cell records in the `cells.jsonl` files under `results/` (one JSON object per line). The
 Phase 2 cells are [`results/v2/cells.jsonl`](results/v2/cells.jsonl),
 [`results/v2/E2v2/cells.jsonl`](results/v2/E2v2/cells.jsonl),
 [`results/v2/v2_fix/cells.jsonl`](results/v2/v2_fix/cells.jsonl) and
@@ -440,11 +440,11 @@ agent-rewind/
 │   ├── workloads/              booking (W1), dag (W2), codefix (W3, git workspace), tamas (W4)
 │   ├── bench/                  grid runner, `python -m agent_rewind.bench`
 │   └── recovery.py, experiment.py, demo.py   Phase 1 interface (demo, unit tests)
-├── bench/configs/              experiment grids and their index (README.md)
+├── configs/                    experiment grids and their index (README.md)
 ├── scripts/                    analysis and checks; dev/ holds one-off model tools (README.md)
-├── results/                    the cells and figures behind both reports (README.md)
+├── results/                    the cells and figures behind both reports (README.md): phase1/, v2/, v3/
 ├── tests/                      134 offline tests on the scripted model (README.md)
-├── report/                     main.tex / main.pdf (final report), phase1.*, figures/, generated/
+├── report/                     phase2.tex / phase2.pdf (final report), phase1.*, refs.bib, figures/, generated/
 ├── environment.yml             conda environment (agent-rewind)
 ├── pyproject.toml              package metadata and optional extras
 ├── CITATION.cff                citation metadata

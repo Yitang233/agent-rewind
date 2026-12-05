@@ -1,14 +1,15 @@
 # Grid configs
 
 Each file is read by `python -m agent_rewind.bench --config <file>` (flags and the config format: docstring of
-[`agent_rewind/bench/__init__.py`](../../agent_rewind/bench/__init__.py)). Cells go to `runs/<name>/cells.jsonl` unless
-`--out` says otherwise (`runs/` is local and not shared; the shared copies are in `results/`). Names follow history and are
-quoted in `runs/*/command.txt` and the pre-registrations, so no file is renamed or moved.
+[`agent_rewind/bench/__init__.py`](../agent_rewind/bench/__init__.py)). Cells go to `runs/<name>/cells.jsonl` unless
+`--out` says otherwise (`runs/` is local and not shared; the shared copies are in `results/`). File names follow history and
+are quoted in `runs/*/command.txt` and the pre-registrations, which also give this folder's earlier location (see
+"Path then, path now" in [`results/README.md`](../results/README.md)).
 
 | Config | Experiment | Cells | Default output | Shared copy in `results/` | Used by |
 |---|---|---|---|---|---|
-| `phase1.json` | Phase 1 E1-E4 (propagation, cone vs suffix, precision, effects) | 1,563 | `runs/phase1` | `phase1/cells.jsonl` | `scripts/analyze.py`, `scripts/phase1_tables.py`; Phase 1 report Tables 1-2 |
-| `phase1_baselines.json` | Phase 1 E1b (restart, always-verify baselines) | 112 | `runs/phase1_baselines` | `phase1_baselines/cells.jsonl` | `scripts/phase1_tables.py`; Phase 1 report Table 3 |
+| `phase1.json` | Phase 1 E1-E4 (propagation, cone vs suffix, precision, effects) | 1,563 | `runs/phase1` | `phase1/grid/cells.jsonl` | `scripts/analyze.py`, `scripts/phase1_tables.py`; Phase 1 report Tables 1-2 |
+| `phase1_baselines.json` | Phase 1 E1b (restart, always-verify baselines) | 112 | `runs/phase1_baselines` | `phase1/baselines/cells.jsonl` | `scripts/phase1_tables.py`; Phase 1 report Table 3 |
 | `full.json` | E5-E8 on the 7B model (Phase 1 pilot of the final grid) | 540 | `runs/full` | not shared | `scripts/analyze.py` (`FULL`) |
 | `s6_measure.json` | S6 timing sample used to estimate `full.json` (`--estimate`) | - | `runs/S6/measure` | not shared | `--estimate` |
 | `replay_tuned.json` | Not a grid: the replay settings frozen for v2 (`flags` spliced into E5v2/E8v2) | - | - | evidence in `v2/D3/` | `v2/preregistration.json` |
@@ -21,4 +22,4 @@ quoted in `runs/*/command.txt` and the pre-registrations, so no file is renamed 
 
 Cell counts are those of the README run table and `results/v2/preregistration.json`; `python -m agent_rewind.bench --config <file> --dry-run`
 prints the count a config expands to. Report tables and figures come from the analysis files, see
-[`results/README.md`](../../results/README.md) for the requirement-to-file table.
+[`results/README.md`](../results/README.md) for the requirement-to-file table.

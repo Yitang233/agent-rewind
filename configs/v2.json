@@ -1,7 +1,7 @@
 {
  "name": "v2",
  "max_hours": 6.5,
- "note": "Phase 2 grid. Held-out = repeat_from 2. cache=off everywhere. Order of experiments is the priority order; bench stably sorts cells by model (scripted first if it appears first, then 7b, then 1.5b), so the 1.5B arm and nothing else sits last. Replay settings = bench/configs/replay_tuned.json flags (margin 0.1 chosen after the held-out failure at 0.0; disclosed in runs/v2/preregistration.json). Pre-registered rules: runs/v2/preregistration.json. Budget cuts (estimate 7.82 h -> 6.34 h by runs/v2/pilot_v2/cells.jsonl): E3v2 real tiers, 1.5B arm, E7v2 uniform0.5, E8v2 cot sub-table, E7v2 m3t+cache. The cut experiments are kept under `cut_experiments` (ignored by the runner); move them into `experiments` to run them.",
+ "note": "Phase 2 grid. Held-out = repeat_from 2. cache=off everywhere. Order of experiments is the priority order; bench stably sorts cells by model (scripted first if it appears first, then 7b, then 1.5b), so the 1.5B arm and nothing else sits last. Replay settings = configs/replay_tuned.json flags (margin 0.1 chosen after the held-out failure at 0.0; disclosed in runs/v2/preregistration.json). Pre-registered rules: runs/v2/preregistration.json. Budget cuts (estimate 7.82 h -> 6.34 h by runs/v2/pilot_v2/cells.jsonl): E3v2 real tiers, 1.5B arm, E7v2 uniform0.5, E8v2 cot sub-table, E7v2 m3t+cache. The cut experiments are kept under `cut_experiments` (ignored by the runner); move them into `experiments` to run them.",
  "experiments": [
   {
    "exp": "E3v2",

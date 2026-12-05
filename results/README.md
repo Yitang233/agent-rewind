@@ -4,11 +4,11 @@ Phase 2 (the code and results graded in the final report) is first; the Phase 1 
 
 ## Phase 2: requirement-to-evidence table
 
-Every number in `report/main.pdf` is in one of these files. Setup for the commands (the analysis scripts read `runs/`, which is not shared):
+Every number in `report/phase2.pdf` is in one of these files. Setup for the commands (the analysis scripts read `runs/`, which is not shared):
 
 ```bash
 mkdir -p runs && cp -R results/v2 runs/v2 && cp -R results/v2/v2_fix runs/v2_fix && cp -R results/v3 runs/v3
-cp -R results/phase1 runs/phase1 && cp -R results/phase1_baselines runs/phase1_baselines
+cp -R results/phase1/grid runs/phase1 && cp -R results/phase1/baselines runs/phase1_baselines
 python scripts/analyze_v2.py          # rewrites runs/v2/figures (T1-T3, F1-F8, analysis_v2.json)
 python scripts/analyze_v3.py runs/v3  # rewrites runs/v3/figures (T1v3, T4-T7, F9, analysis_v3.json) and report/generated/v3.tex
 python scripts/make_report_figures.py # report/figures/fig_*.pdf and .json
@@ -50,15 +50,32 @@ python scripts/phase1_tables.py
 
 | File | Grid | Used for |
 |---|---|---|
-| `phase1/cells.jsonl` | `bench/configs/phase1.json` (1,563 cells; 54 use the 7B model) | Table 1 (clean runs) and Table 2 (propagation) |
-| `phase1/w4byz_clean_uncached.json` | three W4.byz clean runs with the prompt cache off | Table 1, W4.byz tokens |
-| `phase1_baselines/cells.jsonl` | `bench/configs/phase1_baselines.json` (112 cells) | Table 3 and the unauthorised column of Table 2 |
-| `phase1_baselines/cells.before_undo_fix.jsonl` | same grid, before the restart undo-order fix | W3 restart 0/6 before the fix (observation 3) |
-| `logs/*.log` | progress logs of the grid runs | |
+| `phase1/grid/cells.jsonl` | `configs/phase1.json` (1,563 cells; 54 use the 7B model) | Table 1 (clean runs) and Table 2 (propagation) |
+| `phase1/grid/w4byz_clean_uncached.json` | three W4.byz clean runs with the prompt cache off | Table 1, W4.byz tokens |
+| `phase1/baselines/cells.jsonl` | `configs/phase1_baselines.json` (112 cells) | Table 3 and the unauthorised column of Table 2 |
+| `phase1/baselines/cells.before_undo_fix.jsonl` | same grid, before the restart undo-order fix | W3 restart 0/6 before the fix (observation 3) |
+| `phase1/logs/phase1.log`, `phase1/logs/phase1_baselines.log` | progress logs of the two grid runs | |
+| `phase1/logs/phase1_baselines_restart_rerun.log` | progress log of a later rerun of restart cells in the baseline grid | kept as a record |
 
 ## Notes
 
 - **Reproduced numbers.** Every success rate, step count, LLM call count, cone size, irreversible-call count and unauthorised count in Tables 1–3 matches these files.
 - **Machine-dependent numbers.** Wall time differs because the other rows in the PDF were measured on an M5 Pro. Token counts can differ by a few percent between runs, because they count computed tokens (prefill not covered by the KV prefix, plus decoded) and prefix reuse depends on which call ran before.
 - **W4.byz clean runs.** In the grid, these were all prompt-cache hits, so Table 1 uses three uncached runs instead.
-- **Rerun cells.** The 32 7B cells in `phase1/` that hit the prompt cache were rerun after the cache-hit token fix in `llm.py`; that resume run is not in `logs/`.
+- **Rerun cells.** The 32 7B cells in `phase1/grid/` that hit the prompt cache were rerun after the cache-hit token fix in `llm.py`; that resume run is not in `phase1/logs/`.
+
+---
+
+# Path then, path now
+
+The pre-registrations and logs are dated records and are not edited. Where they quote a path that has since moved:
+
+| Path then | Path now |
+|---|---|
+| `bench/configs/` (for example `bench/configs/v2.json`) | `configs/` |
+| `results/phase1/cells.jsonl`, `results/phase1/w4byz_clean_uncached.json` | `results/phase1/grid/` |
+| `results/phase1_baselines/` | `results/phase1/baselines/` |
+| `results/logs/` | `results/phase1/logs/` |
+| `report/main.tex`, `report/main.pdf` | `report/phase2.tex`, `report/phase2.pdf` |
+
+Paths under `runs/` (local output) are unchanged.

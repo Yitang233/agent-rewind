@@ -1,6 +1,6 @@
 """Resumable grid runner for every experiment (E1-E8).
 
-    python -m agent_rewind.bench --config bench/configs/full.json [--dry-run] [--max-hours H]
+    python -m agent_rewind.bench --config configs/full.json [--dry-run] [--max-hours H]
                                  [--only E5,E8] [--limit N] [--estimate runs/S6/measure/cells.jsonl]
 
 A config is {"name", "max_hours", "experiments": [...]}. An experiment is a grid

@@ -272,7 +272,7 @@ def main():
     ap.add_argument("--layout", default="v1")
     ap.add_argument("--freeze", choices=["rule", "fallback"], default="rule",
                     help="choose: freeze the rule's pick, or the best configuration with margin > 0")
-    ap.add_argument("--config", default=os.path.join(ROOT, "bench/configs/replay_tuned.json"))
+    ap.add_argument("--config", default=os.path.join(ROOT, "configs/replay_tuned.json"))
     a = ap.parse_args()
     os.makedirs(CASES, exist_ok=True)
     if a.cmd == "choose":
@@ -330,7 +330,7 @@ def main():
 
 def choose(a):
     """Apply the pre-stated rule to the tuning rows: fastest (pooled wall ratio vs off, same layout) with 100% identity.
-    Writes runs/v2/D3/tune.json and bench/configs/replay_tuned.json."""
+    Writes runs/v2/D3/tune.json and configs/replay_tuned.json."""
     rows = [r for r in jl_read(os.path.join(OUT, "tune_rows.jsonl")) if r["tag"] == "tune"]
     summ = summarize_tune(rows)
     best = pick_best(summ)

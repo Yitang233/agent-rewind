@@ -2,8 +2,8 @@
 
 Usage: python scripts/phase1_tables.py [--dir results]
 
-Reads <dir>/phase1/cells.jsonl (E1, Tables 1-2) and <dir>/phase1_baselines/cells.jsonl (E1b, Table 3);
-`--dir runs` reads a fresh local run instead. Only 7B cells are used.
+Reads <dir>/phase1/grid/cells.jsonl (E1, Tables 1-2) and <dir>/phase1/baselines/cells.jsonl (E1b, Table 3).
+`--dir runs` reads a fresh local run instead (runs/phase1 and runs/phase1_baselines). Only 7B cells are used.
 """
 import argparse
 import json
@@ -27,9 +27,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", default=os.path.join(ROOT, "results"))
     a = ap.parse_args()
-    e1 = [r for r in load(os.path.join(a.dir, "phase1", "cells.jsonl")) if r["spec"]["exp"] == "E1"]
-    base = load(os.path.join(a.dir, "phase1_baselines", "cells.jsonl"))
-    uncached = os.path.join(a.dir, "phase1", "w4byz_clean_uncached.json")
+    grid, base_dir = os.path.join(a.dir, "phase1", "grid"), os.path.join(a.dir, "phase1", "baselines")
+    if not os.path.isdir(grid):                                       # the layout the grid runner writes under runs/
+        grid, base_dir = os.path.join(a.dir, "phase1"), os.path.join(a.dir, "phase1_baselines")
+    e1 = [r for r in load(os.path.join(grid, "cells.jsonl")) if r["spec"]["exp"] == "E1"]
+    base = load(os.path.join(base_dir, "cells.jsonl"))
+    uncached = os.path.join(grid, "w4byz_clean_uncached.json")
 
     print("Table 1  clean runs: success, steps, LLM calls, tokens, latency s (cache hits)")
     clean_tok = {}

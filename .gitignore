@@ -35,7 +35,5 @@ runs/
 *.swp
 
 # Local notes
-docs/
-DESIGN.md
 notes/
 *.local.md
